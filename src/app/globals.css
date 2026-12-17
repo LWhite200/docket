@@ -1,0 +1,8 @@
+/* Tailwind v4: one import pulls in everything. Utility classes (like
+   "p-4 rounded-lg") are written directly in the JSX. */
+@import "tailwindcss";
+
+body {
+  background: #0b0d12;
+  color: #e6e8ee;
+}

@@ -1,0 +1,33 @@
+# STACK: GitHub Actions (CI). It runs the Vitest tests, TypeScript, ESLint and a Next.js build.
+# JOB: on every push to main (and every pull request), prove the project still
+# installs, type-checks, lints, passes its tests and builds. A green check on
+# your GitHub repo is a cheap, visible signal to recruiters.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm # caches downloads between runs = faster CI
+
+      # `npm ci` installs EXACTLY what package-lock.json says (reproducible).
+      - run: npm ci
+
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+
+      # The build never connects to the database (pages are force-dynamic, and the
+      # tests use an in-memory Postgres), so CI needs NO secrets or DATABASE_URL.
+      - run: npm run build
